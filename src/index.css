@@ -1,0 +1,46 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: #0c0c0e;
+  color: #e9e8e4;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Subtle dark scrollbar for the detail drawer */
+.drawer-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #303036 transparent;
+}
+.drawer-scroll::-webkit-scrollbar {
+  width: 8px;
+}
+.drawer-scroll::-webkit-scrollbar-thumb {
+  background-color: #303036;
+  border-radius: 8px;
+}
+
+@keyframes spike-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.spike-fade {
+  animation: spike-fade 0.18s ease-out;
+}
