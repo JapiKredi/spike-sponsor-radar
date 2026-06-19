@@ -200,7 +200,7 @@ app.post('/api/generate', async (req, res) => {
       system: SYSTEM_PROMPT,
       messages: [{ role: 'user', content: userPrompt }],
       output_config: {
-        format: { type: 'json_schema', name: 'sponsor_shortlist', schema: SHORTLIST_SCHEMA },
+        format: { type: 'json_schema', schema: SHORTLIST_SCHEMA },
       },
     })
 
