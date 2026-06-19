@@ -12,15 +12,36 @@ export interface SearchParams {
   date: string
 }
 
+const PW_KEY = 'spike_pw'
+
+export function getStoredPassword(): string {
+  try {
+    return localStorage.getItem(PW_KEY) || ''
+  } catch {
+    return ''
+  }
+}
+
+export function storePassword(pw: string): void {
+  try {
+    localStorage.setItem(PW_KEY, pw)
+  } catch {
+    // localStorage unavailable (private mode) — password just isn't persisted
+  }
+}
+
 /**
  * Ask the backend to generate an AI shortlist for the given location.
  * Throws an Error (with .status) on failure so the caller can fall back to
- * the bundled demo data and show a message.
+ * the bundled demo data, prompt for a password (401), or show a message.
  */
 export async function generateShortlist(params: SearchParams): Promise<Shortlist> {
   const res = await fetch('/api/generate', {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: {
+      'Content-Type': 'application/json',
+      'x-spike-password': getStoredPassword(),
+    },
     body: JSON.stringify(params),
   })
 

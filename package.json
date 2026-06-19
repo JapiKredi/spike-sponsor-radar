@@ -4,6 +4,9 @@
   "version": "0.1.0",
   "type": "module",
   "description": "Spike — Sponsor Radar: a sponsor-intelligence dashboard for live events (faithful demo clone).",
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "dev": "concurrently -k -n web,api -c cyan,magenta \"vite\" \"node --watch server/index.js\"",
     "dev:web": "vite",

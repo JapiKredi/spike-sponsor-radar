@@ -13,6 +13,10 @@ const PORT = process.env.PORT || 8787
 // Default model per Anthropic's guidance. Override with SPIKE_MODEL — e.g.
 // `claude-haiku-4-5` for a faster / cheaper (less detailed) shortlist.
 const MODEL = process.env.SPIKE_MODEL || 'claude-opus-4-8'
+// Optional shared password. If set, /api/generate requires a matching
+// "x-spike-password" header — protects your API credits on a public URL.
+// Leave unset for an open (no-password) deployment.
+const PASSWORD = process.env.SPIKE_PASSWORD || ''
 
 // ---------------------------------------------------------------------------
 // Structured-output JSON schema (one shortlist = profile + 8 brands).
@@ -179,6 +183,13 @@ app.post('/api/generate', async (req, res) => {
       error: 'no_api_key',
       message:
         'Live AI-zoeken is uitgeschakeld: stel ANTHROPIC_API_KEY in (.env) en herstart de server. De demo-data blijft zichtbaar.',
+    })
+  }
+
+  if (PASSWORD && req.get('x-spike-password') !== PASSWORD) {
+    return res.status(401).json({
+      error: 'unauthorized',
+      message: 'Voer het juiste wachtwoord in om sponsoren te zoeken.',
     })
   }
 

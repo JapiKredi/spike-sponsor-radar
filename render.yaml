@@ -1,0 +1,22 @@
+# Render Blueprint — one free web service that builds the frontend and runs
+# the Express server (serving the dashboard + the /api/generate endpoint).
+#
+# Deploy: render.com -> New -> Blueprint -> connect this repo. Render reads
+# this file, then prompts you to paste the two secrets marked "sync: false":
+#   - ANTHROPIC_API_KEY  (required — your Anthropic key)
+#   - SPIKE_PASSWORD     (recommended — a shared password for your friend;
+#                         leave blank to make the live search open to anyone)
+services:
+  - type: web
+    name: spike-sponsor-radar
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    envVars:
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: SPIKE_PASSWORD
+        sync: false
+      - key: SPIKE_MODEL
+        value: claude-opus-4-8

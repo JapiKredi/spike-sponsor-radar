@@ -11,7 +11,12 @@ import {
   type TabKey,
   type SortKey,
 } from './lib/helpers'
-import { generateShortlist, type SearchParams } from './lib/api'
+import {
+  generateShortlist,
+  storePassword,
+  type SearchParams,
+  type Shortlist,
+} from './lib/api'
 import { Header } from './components/Header'
 import { PrototypeBanner } from './components/PrototypeBanner'
 import { SearchBar } from './components/SearchBar'
@@ -44,7 +49,22 @@ export default function App() {
     setLoading(true)
     setNotice(null)
     try {
-      const result = await generateShortlist(params)
+      let result: Shortlist
+      try {
+        result = await generateShortlist(params)
+      } catch (e) {
+        // 401 = password-protected deployment; prompt once and retry.
+        if ((e as { status?: number }).status === 401) {
+          const pw = window.prompt(
+            'Dit prototype is met een wachtwoord beveiligd. Voer het wachtwoord in:',
+          )
+          if (!pw) throw e
+          storePassword(pw)
+          result = await generateShortlist(params)
+        } else {
+          throw e
+        }
+      }
       setBrands(result.brands)
       setProfileName(result.profileName)
       setAudienceTags(result.audienceTags)
